@@ -53,7 +53,21 @@ cargo run --release --bin deadlock_demo
 Step through the lessons chronologically. Each commit leaves the tree in a
 runnable state — `cargo test --release` works at every commit.
 
-(Populated after Phase 2 commits land.)
+| Step | Commit | Description |
+|---|---|---|
+| 0 | [`4c60329`](https://github.com/vytharion/rust-rwlock-vs-mutex-when/commit/4c60329) | init: project scaffold (Cargo.toml, README, lib.rs, scaffold test) |
+| 1 | [`79239bf`](https://github.com/vytharion/rust-rwlock-vs-mutex-when/commit/79239bf) | lesson 1: Mutex-protected shared counter baseline |
+| 2 | [`2e63237`](https://github.com/vytharion/rust-rwlock-vs-mutex-when/commit/2e63237) | lesson 2: RwLock-protected read-heavy config cache |
+| 3 | [`a894ad1`](https://github.com/vytharion/rust-rwlock-vs-mutex-when/commit/a894ad1) | lesson 3: read/write ratio sweep, find the crossover |
+| 4 | [`47a1f72`](https://github.com/vytharion/rust-rwlock-vs-mutex-when/commit/47a1f72) | lesson 4: tokio::sync Mutex/RwLock, Send guards across .await |
+| 5 | [`66a1680`](https://github.com/vytharion/rust-rwlock-vs-mutex-when/commit/66a1680) | lesson 5: deadlock pitfalls and scope-based guard-lifetime fix |
+
+To replay a specific step:
+
+```bash
+git checkout 2e63237
+cargo run --release --bin rwlock_config
+```
 
 ## Repo layout
 
