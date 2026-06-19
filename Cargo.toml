@@ -1,0 +1,10 @@
+[package]
+name = "rwlock_vs_mutex_when"
+version = "0.1.0"
+edition = "2021"
+description = "Worked examples comparing std::sync::Mutex, std::sync::RwLock, tokio::sync::Mutex, tokio::sync::RwLock"
+license = "MIT"
+
+[dependencies]
+tokio = { version = "1.40", features = ["rt-multi-thread", "sync", "macros", "time"] }
+parking_lot = "0.12"
